@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Health Checker using Streamlit</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        <p style="line-height: 2.5rem;">
+            We’ve already learned how to use Streamlit to build simple interactive apps. That gave us a taste of how Python programs can come alive on the web.
+<br>Today, we’re going to take this further by creating an interactive app!
+
+        </p>
+        <br>
+
+        <h2 style="color: rgb(221, 56, 38); text-align: center;">
+            <u>What are we Building Today?</u>
+        </h2>
+        <p style="line-height: 2.5rem;">
+            Today, we will create a <b style="color: blueviolet;">Health Checker</b> that:
+        </p>
+        <ul>
+            <li>Asks users about their daily habits (sleep, water, screen time)</li>
+            <li>Analyzes their inputs</li>
+            <li>Gives personalized health advice</li>
+        </ul>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building The Health Checker</u></h2>
+        <p>
+           <b style="color: rgb(69, 151, 154);">Step 1: Create a Project Folder and File</b>
+<br>Create a new folder and name it <b>HealthChecker</b>. Inside the folder, create a file named <b>app.py</b>
+<br><img width="30%" src="./images/Image_1.png" alt="">
+<br><br><b style="color: rgb(69, 151, 154);">Step 2: Import Streamlit</b>
+<br>Let’s begin by importing <b style="color: blueviolet;">streamlit</b> as <b style="color: blueviolet;">st</b> so that we can use its functions.
+<br><img width="30%" src="./images/Image_2.png" alt="">
+<br><br><b style="color: rgb(69, 151, 154);">Step 3: Set Up App Layout and Page Settings</b>
+<br>Let’s give the title as “Health Checker” using st.set_page_config()
+<br><img width="45%" src="./images/Image_3.png" alt="">
+<br><br><b style="color: rgb(69, 151, 154);">Step 4: Run your Streamlit App</b>
+<br>Now that we've created our app file and configured its settings, it's time to run it and see what it looks like in the browser!
+<br>Let’s run the code using:
+ 
+        </p>
+        <p>
+           <b style="color: blueviolet;">streamlit run app_name.py </b>
+           <br><img width="65%" src="./images/Image_4.png" alt="">
+        </p>
+        
+        <p>
+            After this, your browser will automatically open a web page.
+<br><b>Output:</b>
+<br><img width="40%" src="./images/Image_5.png" alt="">
+<br>
+<br><b style="color: rgb(69, 151, 154);">Step 5: Adding a Title</b>
+<br>To add a heading inside our app, we'll use the <b style="color: blueviolet;">st.title()</b> command.
+<br>Let’s add the title "Welcome to Health Checker"
+<br><img width="45%" src="./images/Image_6.png" alt="">
+<br>The app output in the browser will look like this:
+<br><img width="65%" src="./images/Image_7.png" alt="">
+<br>Click <b>"Always rerun"</b> so your app updates automatically every time you make changes to the code!
+
+<br><b>Output:</b>
+<br><img width="40%" src="./images/Image_8.png" alt="">
+
+<br><br><b style="color: rgb(69, 151, 154);">Step 6: Add a Subheading and Instruction</b>
+<br>We’ll add a subheader to explain what this app does in one quick sentence using <b style="color: blueviolet;">st.subheader()</b>
+<br>Let’s add "Quickly check your daily habits and get advice to feel your best." as a subheader.
+<br><img width="60%" src="./images/Image_9.png" alt="">
+
+
+
+<br><br>We’ll follow that up with a short instruction using <b style="color: blueviolet;">st.markdown()</b>
+<br>Let’s add "Scroll <b>down</b> to begin." as markdown.
+<br><img width="60%" src="./images/Image_10.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="45%" src="./images/Image_11.png" alt="">
+
+<br><br><b style="color: rgb(69, 151, 154);">Step 7: Add User Input Fields</b>
+<br>We’ve added a title, a subheader, and a short instruction.
+<br>Let’s move on to the core feature: allowing users to enter their health information.
+<br>Since this app is meant to offer personalized health advice, we need to collect some basic information from the user first. This will help us tailor the suggestions based on their daily habits.
+<br>We’ll start by asking for:
+
+        </p>
+        <ul>
+            <li><b>Name:</b> So we can make the advice feel personal</li>
+            <li><b>Hours of Sleep:</b> To check if they’re getting enough rest</li>
+            <li><b>Glasses of Water:</b> To track hydration</li>
+            <li><b>Screen Time (in hours):</b> To monitor digital health</li>
+        </ul>
+        <p>
+           Let’s add input fields to collect this data using <b style="color: blueviolet;">st.text_input()</b> and <b style="color: blueviolet;">st.number_input()</b> widgets.
+<br>Let’s take the name as input from the user and store it in the variable <b>name</b>.
+<br><img width="55%" src="./images/Image_12.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="45%" src="./images/Image_13.png" alt="">
+
+<br><br>Let’s take the number of hours the user slept and store it in the variable <b>sleep</b>.
+<br>We'll set the min_value to 0.0, max_value to 24.0, and the step to 0.5 so the user can enter time in half-hour intervals.
+<br><img width="55%" src="./images/Image_14.png" alt="">
+<br><br>Now, let’s take the number of glasses of water the user drank and store it in the variable <b>water</b>.
+<br>We'll set the min_value to 0, max_value to 20, and the step to 1 since water intake is usually counted in whole glasses.
+<br><img width="55%" src="./images/Image_15.png" alt="">
+<br><br>Finally, let’s take the screen time in hours and store it in the variable <b>screen</b>.
+<br>We'll set the min_value to 0.0, max_value to 24.0, and the step to 0.5 so the user can enter screen time with half-hour precision.
+<br><img width="55%" src="./images/Image_16.png" alt="">
+
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_17.gif" alt="">
+
+
+
+
+<br><br><b style="color: rgb(69, 151, 154);">Step 8: Create the Button</b>
+<br>Now that we’ve collected the user’s name, sleep hours, water intake, and screen time, it’s time to prepare some personalized health advice.
+<br>But instead of displaying the advice right away, we’ll wait until the user clicks a button. 
+<br>To create a button, we will use <b style="color: blueviolet;">st.button()</b>
+<br><b style="color: blueviolet;">st.button():</b> Creates a clickable button and returns True when the user clicks it.
+<br><b style="color: rgb(22, 170, 22);"><u>Syntax:</u></b> st.button("Button Text")
+<br>To show the advice <b>only when the user clicks the button</b>, we’ll use the st.button() function <b>as a condition in an if statement</b>.
+<br><img width="60%" src="./images/Image_18.png" alt="">
+<br>This line checks if the button was clicked. If yes, the code inside the block will get executed.
+
+
+
+
+<br>
+<br><b style="color: rgb(69, 151, 154);">Step 9: Greet the User</b>
+<br>Let’s define what should happen after the button is clicked.
+<br>First, we want the app to greet the user personally, and for that we’ll use <b style="color: blueviolet;">st.header()</b>
+<br>Let’s write the code for greeting the user using the st.header() widget.
+<br><img width="60%" src="./images/Image_19.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_20.gif" alt="">
+<br>
+<br><b style="color: rgb(69, 151, 154);">Step 10: Analyze the Inputs</b>
+<br>After greeting the user, we’ll give them feedback on their habits based on what they’ve entered earlier.
+<br>But first, let’s decide what counts as a healthy habit and when the app should suggest improvement.
+<br><br><b style="color: blueviolet;">Our Health Rules:</b>
+
+        </p>
+        <p>
+            <b>Sleep</b>
+        </p>
+        <ul>
+            <li>If less than 6 hours of sleep, we’ll gently alert the user to get more rest. </li>
+            <li>If 6 or more than 6 hours, we’ll celebrate it with a positive message.</li>
+        </ul>
+        <p>
+            <b>Water Intake:</b>
+        </p>
+        <ul>
+            <li>If less than 5 glasses, we’ll remind them to drink more water</li>
+            <li>If 5 or more glasses, we’ll show a thumbs-up message</li>
+        </ul>
+        <p>
+            <b>Screen Time:</b>
+        </p>
+        <ul>
+            <li>If more than 2 hours a day, we’ll suggest taking breaks.</li>
+            <li>If 2 or fewer, we’ll show an encouraging message.</li>
+        </ul>
+        <p>
+            If something is not healthy, we’ll use <b style="color: blueviolet;">st.error()</b>, and if it is healthy, we’ll use <b style="color: blueviolet;">st.success() </b>
+<br><b style="color: blueviolet;">st.success():</b> Displays a green success message box.
+<br><b style="color: rgb(22, 170, 22);"><u>Syntax:</u></b> st.success(body, icon)
+        </p>
+        <ul>
+            <li><b>body(String):</b> The success message text</li>
+            <li><b>icon(String):</b> Custom icon (emoji or icon name)</li>
+        </ul>
+        <p>
+            <b style="color: blueviolet;">st.error():</b> Displays a red error/alert message box.
+<br><b style="color: rgb(22, 170, 22);"><u>Syntax:</u></b> st.error(body, icon)
+
+        </p>
+        <ul>
+            <li><b>body(String):</b> The error message text</li>
+            <li><b>icon(String):</b> Custom icon (emoji or icon name)</li>
+        </ul>
+        <p>
+           Now that we know what we want to check and how to display messages, let’s put it all together inside the <b>if st.button("Check My Score")</b> block.
+<br><img width="53%" src="./images/Image_21.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_22.gif" alt="">
+
+
+<br><br><b style="color: rgb(69, 151, 154);">Step 11: Adding Sidebar Navigation</b>
+<br>So far, our app only shows one screen, but in real web apps, we often have different sections.
+<br>Wouldn’t it be nice if our app also had multiple screens (or pages) that the user could switch between?
+<br>In Streamlit, you can do that by creating a navigation menu using <b style="color: blueviolet;">st.sidebar</b>
+<br><b style="color: blueviolet;">st.sidebar:</b> It is a layout container in Streamlit that places widgets on the left side panel of your app instead of the main area.
+<br><b style="color: rgb(22, 170, 22);"><u>Syntax:</u></b> st.sidebar.widget_name(arguments)
+<br>There are many widgets you can use in the sidebar, like sliders, buttons, or dropdowns, but for now, we’ll use <b style="color: blueviolet;">st.sidebar.radio()</b> to let users switch between pages.
+<br><b style="color: blueviolet;">st.sidebar.radio():</b> It lets users select one option from a list, just like multiple-choice buttons.
+<br>Let’s plan for 3 simple pages for our Health Checker app:
+ 
+        </p>
+        <ul>
+            <li><b>Home:</b> A welcome message and instructions</li>
+            <li><b>Check Health:</b> Where the user enters their details</li>
+            <li><b>About:</b> Info about the app and how it works</li>
+        </ul>
+        <p>
+            Let’s now add a sidebar menu using <b style="color: blueviolet;">st.sidebar.radio()</b>.
+<br><b style="color: blueviolet;">st.sidebar.radio():</b> It creates a list of radio buttons inside the sidebar, allowing the user to select exactly one option from a list.
+<br><b style="color: rgb(22, 170, 22);"><u>Syntax:</u></b>
+<br>selected_value = st.sidebar.radio(label, options)
+
+        </p>
+        <ul>
+            <li><b>label:</b> The text that appears above the radio buttons (like a title for the menu)</li>
+            <li><b>options:</b> A list of choices the user can select from</li>
+            <li><b>selected_value:</b> A variable that stores whichever option the user picks</li>
+        </ul>
+        <p>
+            Let’s create a sidebar with Home, Check Health, and About radio buttons.
+<br><img width="60%" src="./images/Image_23.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_24.gif" alt="">
+<br><br>We’ve stored the selected page in the <b>page</b> variable.
+<br>Now let’s create the if blocks that will contain the code for what each page should display.
+<br><img width="53%" src="./images/Image_25.png" alt="">
+<br><br>Let’s move the following code to <b>if page == "Home":</b> and change markdown from "Scroll <b>down</b> to begin" to "Navigate to <b>Check Health</b> to begin"
+<br><img width="55%" src="./images/Image_26.png" alt="">
+<br><img width="55%" src="./images/Image_27.png" alt="">
+<br><br>Let’s move the following code to <b>if page == "Check Health":</b>
+
+<br><img width="55%" src="./images/Image_28.png" alt="">
+<br><img width="55%" src="./images/Image_29.png" alt="">
+<br><br>Let’s add <b>st.markdown()</b> in the About page that displays information about the Health Checker App.
+<br><img width="55%" src="./images/Image_30.png" alt="">
+
+<br><br><b>Output:</b>
+<br><img width="50%" src="./images/Image_31.gif" alt="">
+<br><br><b>Complete code:</b>
+<br><img width="55%" src="./images/Image_32.png" alt="">
+        </p>
+        <br>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
